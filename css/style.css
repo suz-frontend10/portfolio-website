@@ -624,9 +624,9 @@ section:not(.bg-beige) {
 ---------------------------------------------------- */
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 32px;
-  max-width: 960px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  max-width: var(--max-width);
   margin: 0 auto;
 }
 
@@ -749,12 +749,22 @@ section:not(.bg-beige) {
   border-top: 1px solid var(--bg-secondary);
 }
 
+.project-links-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
 .project-github-link {
   color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  transition: var(--transition-fast);
 }
 
 .project-github-link:hover {
-  color: var(--text-primary);
+  color: var(--accent);
+  transform: translateY(-2px);
 }
 
 /* ----------------------------------------------------

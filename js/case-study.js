@@ -6,9 +6,11 @@ function renderCaseStudy() {
   const container = document.getElementById("case-study-content");
   if (!container) return;
 
-  // 1. Get Project ID from URL
+  // 1. Get Project ID from URL (with backward-compatible alias)
   const params = new URLSearchParams(window.location.search);
-  const projectId = params.get("project");
+  const rawProjectId = params.get("project");
+  const aliases = { "learning-management": "learninloop" };
+  const projectId = aliases[rawProjectId] || rawProjectId;
 
   // 2. Fallback if project data doesn't exist
   if (!projectId || !window.projectsData || !window.projectsData[projectId]) {
@@ -23,123 +25,112 @@ function renderCaseStudy() {
 
   // 3. Define Project specific Architecture SVGs
   const architectureSVGs = {
-    "learning-management": `
+    "gencraft": `
       <svg class="architecture-svg" viewBox="0 0 600 240" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <!-- React Clients -->
-        <rect x="15" y="45" width="120" height="150" rx="10" fill="#fff" stroke="#111" stroke-width="2"/>
-        <text x="75" y="75" font-family="Outfit" font-size="14" font-weight="bold" fill="#111" text-anchor="middle">React Client</text>
-        <circle cx="50" cy="115" r="8" fill="#faf6f0" stroke="#ccc"/>
-        <circle cx="75" cy="115" r="8" fill="#faf6f0" stroke="#ccc"/>
-        <circle cx="100" cy="115" r="8" fill="#faf6f0" stroke="#ccc"/>
-        <text x="75" y="165" font-family="Inter" font-size="9" fill="#555" text-anchor="middle">TanStack Caching</text>
+        <rect x="15" y="45" width="130" height="150" rx="10" fill="#fff" stroke="#E88AA8" stroke-width="2"/>
+        <text x="80" y="75" font-family="Outfit" font-size="14" font-weight="bold" fill="#1D1D1F" text-anchor="middle">Next.js Studio</text>
+        <rect x="30" y="95" width="100" height="28" rx="6" fill="#FFF0F4" stroke="#F2DCE5"/>
+        <text x="80" y="113" font-family="Inter" font-size="9" fill="#5E5E66" text-anchor="middle">Campaign Brief UI</text>
+        <rect x="30" y="135" width="100" height="28" rx="6" fill="#FFF0F4" stroke="#F2DCE5"/>
+        <text x="80" y="153" font-family="Inter" font-size="9" fill="#5E5E66" text-anchor="middle">SHA-256 Approval</text>
 
-        <!-- Spring Boot Server -->
-        <rect x="220" y="45" width="160" height="150" rx="10" fill="#fff" stroke="#111" stroke-width="2"/>
-        <text x="300" y="75" font-family="Outfit" font-size="14" font-weight="bold" fill="#111" text-anchor="middle">Spring Boot API</text>
-        <rect x="235" y="105" width="130" height="30" rx="4" fill="#faf6f0" stroke="#ccc"/>
-        <text x="300" y="124" font-family="Inter" font-size="9" fill="#333" text-anchor="middle">LaTeX TeX Engine</text>
-        <rect x="235" y="145" width="130" height="30" rx="4" fill="#faf6f0" stroke="#ccc"/>
-        <text x="300" y="164" font-family="Inter" font-size="9" fill="#333" text-anchor="middle">OpenAI Recruiter Logic</text>
+        <rect x="215" y="45" width="170" height="150" rx="10" fill="#fff" stroke="#1D1D1F" stroke-width="2"/>
+        <text x="300" y="75" font-family="Outfit" font-size="14" font-weight="bold" fill="#1D1D1F" text-anchor="middle">Agent Orchestrator</text>
+        <rect x="235" y="95" width="130" height="28" rx="6" fill="#FFF0F4" stroke="#F2DCE5"/>
+        <text x="300" y="113" font-family="Inter" font-size="9" fill="#1D1D1F" text-anchor="middle">Zod &amp; Tool Registry</text>
+        <rect x="235" y="135" width="130" height="28" rx="6" fill="#FFF0F4" stroke="#F2DCE5"/>
+        <text x="300" y="153" font-family="Inter" font-size="9" fill="#1D1D1F" text-anchor="middle">Compatibility &amp; Budget</text>
 
-        <!-- Storage & LLM -->
-        <rect x="470" y="30" width="115" height="80" rx="10" fill="#fff" stroke="#111" stroke-width="2"/>
-        <text x="527" y="70" font-family="Outfit" font-size="13" font-weight="bold" fill="#111" text-anchor="middle">PostgreSQL</text>
-        <text x="527" y="88" font-family="Inter" font-size="9" fill="#555" text-anchor="middle">Drizzle ORM</text>
+        <rect x="455" y="30" width="130" height="80" rx="10" fill="#fff" stroke="#1D1D1F" stroke-width="2"/>
+        <text x="520" y="68" font-family="Outfit" font-size="13" font-weight="bold" fill="#1D1D1F" text-anchor="middle">Groq / Gemini</text>
+        <text x="520" y="86" font-family="Inter" font-size="9" fill="#5E5E66" text-anchor="middle">LLM Tool Calling</text>
 
-        <rect x="470" y="130" width="115" height="80" rx="10" fill="#fff" stroke="#111" stroke-width="2"/>
-        <text x="527" y="170" font-family="Outfit" font-size="13" font-weight="bold" fill="#111" text-anchor="middle">OpenAI API</text>
-        <text x="527" y="188" font-family="Inter" font-size="9" fill="#555" text-anchor="middle">Mock Feedback</text>
+        <rect x="455" y="130" width="130" height="80" rx="10" fill="#fff" stroke="#E88AA8" stroke-width="2"/>
+        <text x="520" y="168" font-family="Outfit" font-size="13" font-weight="bold" fill="#1D1D1F" text-anchor="middle">MongoDB</text>
+        <text x="520" y="186" font-family="Inter" font-size="9" fill="#5E5E66" text-anchor="middle">Runs, Creators &amp; Audit</text>
 
-        <!-- Connections -->
-        <!-- Client <-> Server (Bidirectional) -->
-        <path d="M135 100 H220" stroke="#111" stroke-width="2" marker-end="url(#arrow)"/>
-        <path d="M220 130 H135" stroke="#111" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#arrow)"/>
-        <text x="177" y="90" font-family="Inter" font-size="9" font-weight="bold" fill="#555" text-anchor="middle">JSON REST</text>
-
-        <!-- Server -> DB -->
-        <path d="M380 90 L470 75" stroke="#111" stroke-width="1.5" marker-end="url(#arrow)"/>
-        
-        <!-- Server -> OpenAI -->
-        <path d="M380 150 L470 165" stroke="#111" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <path d="M145 100 H215" stroke="#1D1D1F" stroke-width="2" marker-end="url(#arrow)"/>
+        <path d="M215 135 H145" stroke="#E88AA8" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#arrow)"/>
+        <text x="180" y="90" font-family="Inter" font-size="9" font-weight="bold" fill="#5E5E66" text-anchor="middle">REST + Hash</text>
+        <path d="M385 95 L455 70" stroke="#1D1D1F" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <path d="M385 145 L455 170" stroke="#E88AA8" stroke-width="1.5" marker-end="url(#arrow)"/>
 
         <defs>
           <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 0 L 10 5 L 0 10 z" fill="#111"/>
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#1D1D1F"/>
           </marker>
         </defs>
       </svg>
     `,
-    "indoor-navigation": `
+    "creatorkit": `
       <svg class="architecture-svg" viewBox="0 0 600 240" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <!-- Client Node -->
-        <rect x="20" y="70" width="130" height="100" rx="10" fill="#fff" stroke="#111" stroke-width="2"/>
-        <text x="85" y="115" font-family="Outfit" font-size="14" font-weight="bold" fill="#111" text-anchor="middle">React Native</text>
-        <text x="85" y="135" font-family="Inter" font-size="10" fill="#555" text-anchor="middle">HTML5 Canvas Client</text>
-        <rect x="35" y="150" width="100" height="15" rx="3" fill="#faf6f0" stroke="#ccc"/>
-        <text x="85" y="161" font-family="Courier New" font-size="8" fill="#333" text-anchor="middle">Local Graph Engine</text>
+        <rect x="15" y="55" width="135" height="130" rx="10" fill="#fff" stroke="#E88AA8" stroke-width="2"/>
+        <text x="82" y="90" font-family="Outfit" font-size="14" font-weight="bold" fill="#1D1D1F" text-anchor="middle">Inbox Workspace</text>
+        <text x="82" y="112" font-family="Inter" font-size="9" fill="#5E5E66" text-anchor="middle">Thread Review &amp; Approve</text>
+        <rect x="32" y="132" width="100" height="28" rx="6" fill="#FFF0F4" stroke="#F2DCE5"/>
+        <text x="82" y="150" font-family="Inter" font-size="9" fill="#1D1D1F" text-anchor="middle">Rate Card Isolation</text>
 
-        <!-- API Node -->
-        <rect x="230" y="70" width="130" height="100" rx="10" fill="#fff" stroke="#111" stroke-width="2"/>
-        <text x="295" y="115" font-family="Outfit" font-size="14" font-weight="bold" fill="#111" text-anchor="middle">Express Server</text>
-        <text x="295" y="135" font-family="Inter" font-size="10" fill="#555" text-anchor="middle">REST APIs (NodeJS)</text>
+        <rect x="215" y="45" width="170" height="150" rx="10" fill="#fff" stroke="#1D1D1F" stroke-width="2"/>
+        <text x="300" y="75" font-family="Outfit" font-size="14" font-weight="bold" fill="#1D1D1F" text-anchor="middle">Ops &amp; Policy Engine</text>
+        <rect x="235" y="95" width="130" height="28" rx="6" fill="#FFF0F4" stroke="#F2DCE5"/>
+        <text x="300" y="113" font-family="Inter" font-size="9" fill="#1D1D1F" text-anchor="middle">Minor-Unit Pricing</text>
+        <rect x="235" y="135" width="130" height="28" rx="6" fill="#FFF0F4" stroke="#F2DCE5"/>
+        <text x="300" y="153" font-family="Inter" font-size="9" fill="#1D1D1F" text-anchor="middle">Leak &amp; Stage Guards</text>
 
-        <!-- DB Node -->
-        <rect x="450" y="70" width="130" height="100" rx="10" fill="#fff" stroke="#111" stroke-width="2"/>
-        <text x="515" y="115" font-family="Outfit" font-size="14" font-weight="bold" fill="#111" text-anchor="middle">MongoDB</text>
-        <text x="515" y="135" font-family="Inter" font-size="10" fill="#555" text-anchor="middle">Spatial Coordinates</text>
+        <rect x="455" y="30" width="130" height="80" rx="10" fill="#fff" stroke="#1D1D1F" stroke-width="2"/>
+        <text x="520" y="68" font-family="Outfit" font-size="13" font-weight="bold" fill="#1D1D1F" text-anchor="middle">Gemini SDK</text>
+        <text x="520" y="86" font-family="Inter" font-size="9" fill="#5E5E66" text-anchor="middle">Allowlisted Tools</text>
 
-        <!-- Connections -->
-        <!-- Client -> API -->
-        <path d="M150 100 H230" stroke="#111" stroke-width="2" marker-end="url(#arrow)"/>
-        <text x="190" y="90" font-family="Inter" font-size="9" font-weight="bold" fill="#555" text-anchor="middle">Fetch Map</text>
+        <rect x="455" y="130" width="130" height="80" rx="10" fill="#fff" stroke="#E88AA8" stroke-width="2"/>
+        <text x="520" y="168" font-family="Outfit" font-size="13" font-weight="bold" fill="#1D1D1F" text-anchor="middle">PostgreSQL / SQLite</text>
+        <text x="520" y="186" font-family="Inter" font-size="9" fill="#5E5E66" text-anchor="middle">Atomic Approval Outbox</text>
 
-        <!-- API -> Client -->
-        <path d="M230 140 H150" stroke="#111" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arrow)"/>
-        <text x="190" y="155" font-family="Inter" font-size="9" fill="#777" text-anchor="middle">15KB JSON</text>
+        <path d="M150 100 H215" stroke="#1D1D1F" stroke-width="2" marker-end="url(#arrow)"/>
+        <path d="M215 135 H150" stroke="#E88AA8" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#arrow)"/>
+        <text x="182" y="90" font-family="Inter" font-size="9" font-weight="bold" fill="#5E5E66" text-anchor="middle">API</text>
+        <path d="M385 95 L455 70" stroke="#1D1D1F" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <path d="M385 145 L455 170" stroke="#E88AA8" stroke-width="1.5" marker-end="url(#arrow)"/>
 
-        <!-- API -> DB -->
-        <path d="M360 120 H450" stroke="#111" stroke-width="2" marker-end="url(#arrow)"/>
-
-        <!-- Markers -->
         <defs>
           <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 0 L 10 5 L 0 10 z" fill="#111"/>
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#1D1D1F"/>
           </marker>
         </defs>
       </svg>
     `,
-    "expense-tracker": `
+    "learninloop": `
       <svg class="architecture-svg" viewBox="0 0 600 240" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <!-- View (Swing Panel) -->
-        <rect x="25" y="70" width="140" height="100" rx="10" fill="#fff" stroke="#111" stroke-width="2"/>
-        <text x="95" y="115" font-family="Outfit" font-size="14" font-weight="bold" fill="#111" text-anchor="middle">Swing GUI View</text>
-        <text x="95" y="135" font-family="Inter" font-size="10" fill="#555" text-anchor="middle">JFrame Transaction List</text>
+        <rect x="15" y="45" width="135" height="150" rx="10" fill="#fff" stroke="#E88AA8" stroke-width="2"/>
+        <text x="82" y="75" font-family="Outfit" font-size="14" font-weight="bold" fill="#1D1D1F" text-anchor="middle">Next.js Client</text>
+        <rect x="30" y="95" width="105" height="28" rx="6" fill="#FFF0F4" stroke="#F2DCE5"/>
+        <text x="82" y="113" font-family="Inter" font-size="9" fill="#1D1D1F" text-anchor="middle">MediaPipe Vision</text>
+        <rect x="30" y="135" width="105" height="28" rx="6" fill="#FFF0F4" stroke="#F2DCE5"/>
+        <text x="82" y="153" font-family="Inter" font-size="9" fill="#5E5E66" text-anchor="middle">TanStack + Recharts</text>
 
-        <!-- Controller Manager -->
-        <rect x="230" y="70" width="140" height="100" rx="10" fill="#fff" stroke="#111" stroke-width="2"/>
-        <text x="300" y="115" font-family="Outfit" font-size="14" font-weight="bold" fill="#111" text-anchor="middle">Controller</text>
-        <text x="300" y="135" font-family="Inter" font-size="10" fill="#555" text-anchor="middle">MVC Action Handlers</text>
+        <rect x="215" y="45" width="170" height="150" rx="10" fill="#fff" stroke="#1D1D1F" stroke-width="2"/>
+        <text x="300" y="75" font-family="Outfit" font-size="14" font-weight="bold" fill="#1D1D1F" text-anchor="middle">Next.js API Layer</text>
+        <rect x="235" y="95" width="130" height="28" rx="6" fill="#FFF0F4" stroke="#F2DCE5"/>
+        <text x="300" y="113" font-family="Inter" font-size="9" fill="#1D1D1F" text-anchor="middle">JWT Auth + Role Guard</text>
+        <rect x="235" y="135" width="130" height="28" rx="6" fill="#FFF0F4" stroke="#F2DCE5"/>
+        <text x="300" y="153" font-family="Inter" font-size="9" fill="#1D1D1F" text-anchor="middle">Policy GPA Engine</text>
 
-        <!-- Disk Storage -->
-        <rect x="435" y="70" width="140" height="100" rx="10" fill="#fff" stroke="#111" stroke-width="2"/>
-        <text x="505" y="115" font-family="Outfit" font-size="14" font-weight="bold" fill="#111" text-anchor="middle">Local File Disk</text>
-        <text x="505" y="135" font-family="Inter" font-size="10" fill="#555" text-anchor="middle">Binary Serialization</text>
+        <rect x="455" y="30" width="130" height="80" rx="10" fill="#fff" stroke="#E88AA8" stroke-width="2"/>
+        <text x="520" y="68" font-family="Outfit" font-size="13" font-weight="bold" fill="#1D1D1F" text-anchor="middle">PostgreSQL</text>
+        <text x="520" y="86" font-family="Inter" font-size="9" fill="#5E5E66" text-anchor="middle">Drizzle ORM Schema</text>
 
-        <!-- Connections -->
-        <!-- View <-> Controller -->
-        <path d="M165 105 H230" stroke="#111" stroke-width="2" marker-end="url(#arrow)"/>
-        <path d="M230 135 H165" stroke="#111" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#arrow)"/>
-        <text x="197" y="90" font-family="Inter" font-size="9" fill="#555" text-anchor="middle">UI Events</text>
+        <rect x="455" y="130" width="130" height="80" rx="10" fill="#fff" stroke="#1D1D1F" stroke-width="2"/>
+        <text x="520" y="168" font-family="Outfit" font-size="13" font-weight="bold" fill="#1D1D1F" text-anchor="middle">Groq API</text>
+        <text x="520" y="186" font-family="Inter" font-size="9" fill="#5E5E66" text-anchor="middle">Mock Interview Feedback</text>
 
-        <!-- Controller <-> Disk -->
-        <path d="M370 105 H435" stroke="#111" stroke-width="2" marker-end="url(#arrow)"/>
-        <path d="M435 135 H370" stroke="#111" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#arrow)"/>
-        <text x="402" y="90" font-family="Inter" font-size="9" fill="#555" text-anchor="middle">Serialize Streams</text>
+        <path d="M150 100 H215" stroke="#1D1D1F" stroke-width="2" marker-end="url(#arrow)"/>
+        <path d="M215 135 H150" stroke="#E88AA8" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#arrow)"/>
+        <text x="182" y="90" font-family="Inter" font-size="9" font-weight="bold" fill="#5E5E66" text-anchor="middle">JSON REST</text>
+        <path d="M385 95 L455 70" stroke="#E88AA8" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <path d="M385 145 L455 170" stroke="#1D1D1F" stroke-width="1.5" marker-end="url(#arrow)"/>
 
-        <!-- Markers -->
         <defs>
           <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 0 L 10 5 L 0 10 z" fill="#111"/>
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#1D1D1F"/>
           </marker>
         </defs>
       </svg>
@@ -407,19 +398,24 @@ function applySyntaxHighlighting(codeText) {
     .replace(/>/g, "&gt;");
 
   // Regex rules
-  const keywords = /\\b(function|let|const|var|return|while|for|if|else|break|new|class|import|from|export|default|typeof|instanceof)\\b/g;
-  const functions = /\\b([a-zA-Z0-9_]+)(?=\\()/g;
-  const strings = /(\`[^\`]*\`|'[^']*'|"[^"]*")/g;
-  const numbers = /\\b(\\d+)\\b/g;
-  const comments = /(\\/\\/.*|\\/\\*[^*]*\\*\\/)/g;
+  const keywords = /\b(function|let|const|var|return|while|for|if|else|break|new|class|import|from|export|default|typeof|instanceof)\b/g;
+  const functions = /\b([a-zA-Z0-9_]+)(?=\()/g;
+  const strings = /(`[^`]*`|'[^']*'|"[^"]*")/g;
+  const numbers = /\b(\d+)\b/g;
+  const comments = /(\/\/.*|\/\*[^*]*\*\/)/g;
 
-  // Let's run matches by replacing with tags
-  // Comment replacements should happen first to avoid styling symbols in comment text
-  let tempComments = [];
+  // Replace comments and strings with placeholders first so HTML span attributes never collide
+  const placeholders = [];
   escaped = escaped.replace(comments, (match) => {
-    const placeholder = `___COMMENT_PLACEHOLDER_${tempComments.length}___`;
-    tempComments.push(`<span class="comment">${match}</span>`);
-    return placeholder;
+    const token = `___HIGHLIGHT_TOKEN_${placeholders.length}___`;
+    placeholders.push(`<span class="comment">${match}</span>`);
+    return token;
+  });
+
+  escaped = escaped.replace(strings, (match) => {
+    const token = `___HIGHLIGHT_TOKEN_${placeholders.length}___`;
+    placeholders.push(`<span class="string">${match}</span>`);
+    return token;
   });
 
   // Keywords
@@ -427,16 +423,13 @@ function applySyntaxHighlighting(codeText) {
   
   // Functions
   escaped = escaped.replace(functions, '<span class="function">$1</span>');
-  
-  // Strings
-  escaped = escaped.replace(strings, '<span class="string">$1</span>');
 
   // Numbers
   escaped = escaped.replace(numbers, '<span class="number">$1</span>');
 
-  // Re-inject comments
-  tempComments.forEach((formattedComment, idx) => {
-    escaped = escaped.replace(`___COMMENT_PLACEHOLDER_${idx}___`, formattedComment);
+  // Re-inject strings and comments
+  placeholders.forEach((formatted, idx) => {
+    escaped = escaped.replace(`___HIGHLIGHT_TOKEN_${idx}___`, formatted);
   });
 
   return escaped;
