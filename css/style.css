@@ -1134,6 +1134,60 @@ section:not(.bg-beige) {
 }
 
 /* ----------------------------------------------------
+   CONTENT CREATION & COMMUNITY SECTION
+---------------------------------------------------- */
+.creator-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.creator-card {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  padding: 32px;
+  box-shadow: var(--shadow-subtle);
+  transition: var(--transition-smooth);
+}
+
+.creator-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 16px 36px rgba(232, 138, 168, 0.18);
+  border-color: var(--accent);
+}
+
+.creator-card-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: var(--border-radius-sm);
+  background-color: var(--accent-light);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  transition: var(--transition-smooth);
+}
+
+.creator-card:hover .creator-card-icon {
+  transform: scale(1.1);
+}
+
+.creator-card h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+}
+
+.creator-card p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+/* ----------------------------------------------------
    RESUME SECTION
 ---------------------------------------------------- */
 .resume-card {
@@ -1146,6 +1200,10 @@ section:not(.bg-beige) {
   justify-content: space-between;
   gap: 40px;
   box-shadow: var(--shadow-subtle);
+}
+
+.resume.bg-beige .resume-card {
+  background-color: var(--bg-primary);
 }
 
 .resume-info {
@@ -1215,9 +1273,9 @@ section:not(.bg-beige) {
   width: 44px;
   height: 44px;
   border-radius: 8px;
-  background-color: var(--bg-primary);
+  background-color: var(--bg-secondary);
   border: 1px solid var(--border-color);
-  color: var(--text-primary);
+  color: var(--accent);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1246,7 +1304,7 @@ section:not(.bg-beige) {
 
 /* Contact Form */
 .contact-form {
-  background-color: var(--bg-primary);
+  background-color: var(--bg-secondary);
   border: 1px solid var(--border-color);
   border-radius: var(--border-radius-md);
   padding: 40px;
@@ -1453,6 +1511,10 @@ section:not(.bg-beige) {
   .learning-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+
+  .creator-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
   
   .certifications-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -1573,6 +1635,12 @@ section:not(.bg-beige) {
   
   /* Learning Mobile Override */
   .learning-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  /* Creator Mobile Override */
+  .creator-grid {
     grid-template-columns: 1fr;
     gap: 20px;
   }
