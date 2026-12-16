@@ -1148,6 +1148,8 @@ section:not(.bg-beige) {
   border-radius: var(--border-radius-md);
   padding: 32px;
   box-shadow: var(--shadow-subtle);
+  display: flex;
+  flex-direction: column;
   transition: var(--transition-smooth);
 }
 
@@ -1185,6 +1187,24 @@ section:not(.bg-beige) {
   font-size: 0.95rem;
   line-height: 1.6;
   color: var(--text-secondary);
+}
+
+.creator-profile-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-color);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--accent-hover);
+  transition: var(--transition-fast);
+}
+
+.creator-profile-link:hover {
+  color: var(--text-primary);
+  transform: translateX(3px);
 }
 
 /* ----------------------------------------------------
